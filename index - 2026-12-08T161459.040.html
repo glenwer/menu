@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glenview Florist Menu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: Georgia, "Times New Roman", "Malgun Gothic", serif;
+    color: #4a2c3a;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(244,143,177,.35) 0, transparent 22%),
+      radial-gradient(circle at 88% 14%, rgba(165,214,167,.40) 0, transparent 24%),
+      radial-gradient(circle at 80% 88%, rgba(244,143,177,.30) 0, transparent 26%),
+      radial-gradient(circle at 10% 85%, rgba(255,224,130,.35) 0, transparent 24%),
+      linear-gradient(160deg, #fff8f3 0%, #fde7ee 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 2vh 4vw; gap: 3vh; overflow-x: hidden;
+  }
+
+  header { text-align: center; }
+  h1 {
+    font-size: clamp(32px, 6vh, 64px); letter-spacing: 2px; font-weight: 700;
+    color: #7b1f4b;
+    text-shadow: 0 1px 0 #fff, 0 3px 0 rgba(123,31,75,.18), 0 8px 18px rgba(123,31,75,.22);
+  }
+  h1 .fl { display: inline-block; margin: 0 .35em; filter: drop-shadow(0 4px 4px rgba(0,0,0,.18)); }
+  .rule { width: min(420px, 60vw); height: 4px; margin: 1.4vh auto 0; border-radius: 4px;
+          background: linear-gradient(90deg, transparent, #d81b60, #43a047, #d81b60, transparent); opacity: .7; }
+
+  .grid {
+    width: min(1000px, 92vw);
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3.2vh, 32px) clamp(18px, 3vw, 44px);
+  }
+
+  /* ───── 3D 버튼 ───── */
+  .btn {
+    --top: #f06292; --mid: #d81b60; --edge: #8e0e3e;
+    position: relative; display: flex; align-items: center; gap: clamp(14px, 2vw, 28px);
+    height: clamp(96px, 16vh, 160px); padding: 0 clamp(18px, 3vw, 40px);
+    border-radius: 26px; text-decoration: none; color: #fff; cursor: pointer;
+    background: linear-gradient(180deg, var(--top) 0%, var(--mid) 55%, var(--edge) 130%);
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow:
+      inset 0 3px 0 rgba(255,255,255,.55),          /* 윗면 하이라이트 */
+      inset 0 -10px 18px rgba(0,0,0,.18),           /* 아랫면 음영 */
+      0 12px 0 var(--edge),                          /* 두께(입체) */
+      0 22px 28px rgba(60,20,40,.35);                /* 바닥 그림자 */
+    transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+    overflow: hidden; user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .btn::before {                                       /* 유리 광택 */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 48%;
+    background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0));
+    border-radius: 26px 26px 60% 60% / 26px 26px 24px 24px; pointer-events: none;
+  }
+  .btn:hover { transform: translateY(-4px); filter: brightness(1.07); 
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.6), inset 0 -10px 18px rgba(0,0,0,.18),
+                0 16px 0 var(--edge), 0 30px 36px rgba(60,20,40,.38); }
+  .btn:active, .btn.pressed { transform: translateY(10px);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.35), inset 0 -6px 12px rgba(0,0,0,.22),
+                0 2px 0 var(--edge), 0 6px 10px rgba(60,20,40,.35); }
+  .btn:focus-visible { outline: 4px solid #ffd54f; outline-offset: 4px; }
+
+  .ico {
+    flex: none; width: clamp(56px, 9.5vh, 90px); height: clamp(56px, 9.5vh, 90px); border-radius: 22px;
+    display: grid; place-items: center; font-size: clamp(30px, 5.6vh, 52px);
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -6px 10px rgba(0,0,0,.18), 0 6px 10px rgba(0,0,0,.25);
+    position: relative; z-index: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25));
+  }
+  .txt { position: relative; z-index: 1; text-align: left; }
+  .txt b { display: block; font-size: clamp(20px, 3.7vh, 34px); line-height: 1.15; letter-spacing: .5px;
+           text-shadow: 0 2px 0 rgba(0,0,0,.28), 0 5px 10px rgba(0,0,0,.25); }
+  .txt small { display: block; margin-top: .5vh; font-size: clamp(12px, 1.8vh, 16px); opacity: .92;
+               font-family: Arial, "Malgun Gothic", sans-serif; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+
+  .c1 { --top:#f48fb1; --mid:#d81b60; --edge:#880e4f; }   /* Customer Data Entry — rose */
+  .c2 { --top:#81c784; --mid:#2e9e4f; --edge:#1b5e20; }   /* Blossom Routing — leaf green */
+  .c3 { --top:#ffd54f; --mid:#f59f00; --edge:#a85f00; }   /* Monthly Invoice — gold */
+  .c4 { --top:#9fa8da; --mid:#5c5fd0; --edge:#2a2f8a; }   /* Sales Tax Return — indigo */
+  .c5 { --top:#80deea; --mid:#17a2b8; --edge:#0b5f6e; }   /* Delivery Tags — teal */
+  .wide { grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(9px, 1.5vw, 22px)); }
+
+  footer { font: 12px Arial, "Malgun Gothic", sans-serif; color: #8d6e7c; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 4vh; transform: translateX(-50%) translateY(20px);
+    background: #4a2c3a; color: #fff; padding: 10px 18px; border-radius: 10px; font: 14px Arial, "Malgun Gothic", sans-serif;
+    opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 20;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 720px) {
+    body { justify-content: flex-start; }
+    .grid { grid-template-columns: 1fr; }
+    .btn { height: 110px; }
+    .wide { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="fl">🌸</span>Glenview Florist Menu<span class="fl">🌿</span></h1>
+  <div class="rule"></div>
+</header>
+
+<main class="grid">
+  <a class="btn c1" data-key="customer" href="#">
+    <span class="ico">📋</span>
+    <span class="txt"><b>Customer Data Entry</b></span>
+  </a>
+  <a class="btn c2" data-key="routing" href="#">
+    <span class="ico">🚐</span>
+    <span class="txt"><b>Blossom Routing</b></span>
+  </a>
+  <a class="btn c3" data-key="invoice" href="#">
+    <span class="ico">🧾</span>
+    <span class="txt"><b>Monthly Invoice</b></span>
+  </a>
+  <a class="btn c4" data-key="salestax" href="#">
+    <span class="ico">💵</span>
+    <span class="txt"><b>Sales Tax Return</b></span>
+  </a>
+  <a class="btn c5 wide" data-key="tags" href="#">
+    <span class="ico">🏷️</span>
+    <span class="txt"><b>Delivery Tags</b></span>
+  </a>
+</main>
+
+<footer>Glenview Florist · Glenview, IL</footer>
+<div id="toast"></div>
+
+<script>
+/* ▼▼▼ 각 앱의 주소를 여기에서 바꾸세요 ▼▼▼ */
+const LINKS = {
+  customer: 'https://glenwer.github.io/florist-management/',
+  routing:  'https://glenwercpc-byte.github.io/Delivery-Route/',
+  invoice:  'https://glenwer.github.io/Invoice/',
+  salestax: 'https://glenwer.github.io/SalesTax/',
+  tags:     'https://glenwer.github.io/delivery-tag/'
+};
+const NEW_TAB = false;   // true로 바꾸면 앱이 새 탭에서 열립니다
+/* ▲▲▲ */
+
+const toast = msg => {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
+};
+
+document.querySelectorAll('.btn').forEach(a => {
+  const url = LINKS[a.dataset.key];
+  if (url) {
+    a.href = url;
+    if (NEW_TAB) { a.target = '_blank'; a.rel = 'noopener'; }
+  } else {
+    a.addEventListener('click', e => { e.preventDefault(); toast('This button has no link yet (see LINKS at the top of index.html)'); });
+  }
+  // 키보드 Space/Enter 눌림 효과
+  a.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); a.classList.add('pressed'); a.click(); } });
+  a.addEventListener('keyup', () => a.classList.remove('pressed'));
+});
+
+</script>
+</body>
+</html>
