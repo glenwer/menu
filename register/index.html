@@ -89,6 +89,8 @@ dd{margin:0;text-align:right}dt{color:var(--soft)}
 .k:active{transform:translateY(4px);box-shadow:inset 0 2px #fff,0 0 0 var(--keyside)}
 .k.on{background:linear-gradient(#b9e2cf,#9ed3bd);box-shadow:inset 0 3px 6px #0b3a2d55,0 1px 0 #5f9d86;transform:translateY(3px)}
 #acts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#acts.three{grid-template-columns:minmax(0,1fr) minmax(0,.68fr) minmax(0,1fr)}
+.f input:disabled{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
 #acts .k{min-height:clamp(60px,9.5vh,92px);border-radius:16px;font-size:clamp(20px,1.7vw,28px)}
 .k.go{background:linear-gradient(#dc5c87,var(--rose));color:#fff;box-shadow:inset 0 2px #ffffff66,0 6px 0 var(--roseside),0 11px 18px #0006}
 .k.go small{color:#ffe3ec}.k.go:active{box-shadow:0 0 0 var(--roseside)}
@@ -171,17 +173,20 @@ const mem={},ls={get(k,d){try{const v=localStorage.getItem('reg.'+k);return v?JS
 const dayOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let cfg=Object.assign({tax:11,delTax:false,items:['Arrangement','Bouquet','Roses','Plant','Sympathy','Other'],at:0,v:1},ls.get('cfg',{}));
 if(cfg.v<2){cfg={tax:11,delTax:cfg.delTax,items:cfg.items,at:Date.now(),v:2};ls.set('cfg',cfg)}
-const fresh=()=>({lines:[],item:cfg.items[0],price:'',del:'',paid:'',pays:[],mode:'sale',amt:0,last:null});
+const fresh=()=>({lines:[],item:cfg.items[0],price:'',q:1,held:false,del:'',paid:'',pays:[],mode:'sale',amt:0,last:null});
 let S=fresh(),err='',errT,db=null,dl=null,desk=null,canPrint=false,armed='';
 const isO=n=>/^other$/i.test(n),oth=()=>cfg.items.findIndex(isO);
-function pick(i){const n=cfg.items[i];S.item=isO(n)?'':n;focus(isO(n)?'item':'price')}
+const nameOf=()=>S.item.trim()||'Other';
+const all=()=>{const c=or0(cents(S.price));return c?[...S.lines,{n:nameOf(),c,q:S.q}]:S.lines};
+function nextLine(){S.lines=all();S.price='';S.q=1;S.held=false}
+function pick(i){const n=cfg.items[i];if(S.held&&cents(S.price)>0)nextLine();S.item=isO(n)?'':n;focus(isO(n)?'item':'price')}
 const F=['item','price','del','paid'];
 /* typed text -> cents; NaN when it is not an amount */
 const cents=t=>{t=String(t).replace(/[$,\s]/g,'');return t===''?0:/^(\d{1,5}(\.\d{0,2})?|\.\d{1,2})$/.test(t)?Math.round(+t*100):NaN};
 const rateOk=t=>/^\d{1,2}(\.\d{0,3})?$/.test(t.trim())&&+t<30;
 const or0=n=>n||0,sum=a=>a.reduce((x,p)=>x+p.c,0);
 function calc(){
-  const sub=S.lines.reduce((a,l)=>a+l.c*l.q,0)+or0(cents(S.price)),del=or0(cents(S.del));
+  const sub=S.lines.reduce((a,l)=>a+l.c*l.q,0)+or0(cents(S.price))*S.q,del=or0(cents(S.del));
   const tax=Math.round((sub+(cfg.delTax?del:0))*Math.round(cfg.tax*1000)/100000);
   return{sub,del,tax,tot:sub+del+tax};
 }
@@ -195,35 +200,36 @@ function draw(){
   const lines=L?L.lines:S.lines,pays=L?payOf(L):S.pays,paid=sum(pays)+(sale?or0(cents(S.paid)):0),bal=t.tot-paid;
   const empty=!lines.length&&!typed&&!t.del;
   $('wel').hidden=!empty;$('lines').hidden=empty;
-  put($('lines'),lines.map((l,i)=>`<li><span>${esc(l.n)}</span><span class="qty">${sale?`<button data-a="q-:${i}" aria-label="Remove one ${esc(l.n)}">−</button><span>${l.q}</span><button data-a="q+:${i}" aria-label="Add one ${esc(l.n)}">+</button>`:l.q>1?'× '+l.q:''}</span><b>${m(l.c*l.q)}</b></li>`).join('')+(typed?`<li class="typing"><span>${esc(S.item||'Other')}</span><span></span><b>${m(typed)}</b></li>`:''));
+  put($('lines'),lines.map((l,i)=>`<li><span>${esc(l.n)}</span><span class="qty">${sale?`<button data-a="q-:${i}" aria-label="Remove one ${esc(l.n)}">−</button><span>${l.q}</span><button data-a="q+:${i}" aria-label="Add one ${esc(l.n)}">+</button>`:l.q>1?'× '+l.q:''}</span><b>${m(l.c*l.q)}</b></li>`).join('')+(typed?`<li${S.held?'':' class="typing"'}><span>${esc(nameOf())}</span><span class="qty">${sale?`<button data-a="Q-" aria-label="Remove one ${esc(nameOf())}">−</button><span>${S.q}</span><button data-a="Q+" aria-label="Add one ${esc(nameOf())}">+</button>`:S.q>1?'× '+S.q:''}</span><b>${m(typed*S.q)}</b></li>`:''));
   $('oSub').textContent=m(t.sub);$('oDel').textContent=m(t.del);
   $('oTax').textContent=m(t.tax);$('oTot').textContent=$('oTot2').textContent=m(t.tot);
   put($('pays'),pays.length>1||(pays.length&&!L)||L?pays.map((p,i)=>`<div><span>${PN[p.k]}</span><span>${m(p.c)}</span>${sale?`<button class="x" data-a="p-:${i}" aria-label="Remove payment">×</button>`:''}</div>`).join(''):'');
   $('oPaid').textContent=m(paid);
   $('lBal').textContent=bal<0?'Change':'Balance due';$('oBal').textContent=m(Math.abs(bal));$('bal').className=bal>0?'due':'';
-  for(const f of F){const e=$(f),v=L?'':S[f];if(e.value!==v)e.value=v;e.disabled=!sale}
+  for(const f of F){const e=$(f),v=S[f];if(e.value!==v)e.value=v;e.disabled=!sale}
   const te=$('tax');te.disabled=!sale;if(document.activeElement!==te)te.value=cfg.tax;
-  put($('chips'),cfg.items.map((n,i)=>`<button class="k${!L&&(n===S.item||isO(n)&&!cfg.items.includes(S.item))?' on':''}" data-a="i:${i}" tabindex="-1">${esc(n)}</button>`).join(''));
+  put($('chips'),cfg.items.map((n,i)=>`<button class="k${(n===S.item||isO(n)&&!cfg.items.includes(S.item))?' on':''}" data-a="i:${i}" tabindex="-1">${esc(n)}</button>`).join(''));
   const give=L?change(L):sale?Math.max(or0(cents(S.paid))+sum(S.pays)-t.tot,0):0;
   $('chg').className='bar '+(err?'err':give>0?'give':'');
   $('hint').textContent=err||(S.mode==='card'?'Charge on the card terminal':give>0?'Give change':'Change');
   $('oChg').textContent=err?'':m(S.mode==='card'?S.amt:give);
-  put($('acts'),sale?key('cash','Cash','F8','go')+key('card','Credit card','F9','go'):S.mode==='card'?key('back','Back','Esc')+key('ok','Approved','Enter','go'):(canPrint?key('print','Print receipt'):key('void','Undo this sale',armed==='last'?'Press again to confirm':''))+key('new','Next customer','Enter','go'));
+  $('acts').classList.toggle('three',sale);
+  put($('acts'),sale?key('cash','Cash','F8','go')+key('clear','Clear',armed==='clear'?'Press again':'')+key('card','Credit card','F9','go'):S.mode==='card'?key('back','Back','Esc')+key('ok','Approved','Enter','go'):(canPrint?key('print','Print receipt'):key('void','Undo this sale',armed==='last'?'Press again to confirm':''))+key('new','Next customer','Enter','go'));
 }
 function say(t,f){err=t;clearTimeout(errT);errT=setTimeout(()=>{err='';draw()},4000);if(f)focus(f)}
 function focus(f){setTimeout(()=>{const e=$(f)||document.querySelector(`[data-a="${f}"]`);e?.focus();e?.select?.()})}
 function save(){ls.set('cart2',S)}
-/* turn a typed price into a line; false if any typed amount can't be read */
-function commit(){
+/* false if a typed amount can't be read */
+function check(){
   for(const[f,n]of[['price','price'],['del','delivery fee']])if(Number.isNaN(cents(S[f]))){say(`Check the ${n}`,f);return false}
-  const c=cents(S.price);if(c)S.lines.push({n:S.item.trim()||'Other',c,q:1});if(c&&!cfg.items.includes(S.item))S.item=cfg.items[0];S.price='';return true;
+  return true;
 }
 function setTax(){const e=$('tax');if(!rateOk(e.value)){e.value=cfg.tax;say('Check the tax rate');return}if(+e.value!==cfg.tax){cfg.tax=+e.value;saveCfg()}}
 async function saveCfg(){cfg.at=Date.now();ls.set('cfg',cfg);try{await db?.doc('settings/main').set(cfg)}catch(x){console.warn(x)}}
 function pay(k){
   if(S.mode!=='sale')return;
   if(document.activeElement===$('tax'))setTax();
-  if(!commit())return;
+  if(!check())return;
   const typed=cents(S.paid);if(Number.isNaN(typed))return say('Check the amount paid','paid');
   const t=calc();if(!t.tot)return say('Add an item first','price');
   const due=t.tot-sum(S.pays),amt=typed||Math.max(due,0);
@@ -240,10 +246,13 @@ function take(k,c){
 }
 function act(a){
   const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1),sale=S.mode==='sale';err='';
-  if(c!=='void')armed='';
+  if(c!==armed&&!(c==='void'&&armed==='last'))armed='';
   if(c==='i'&&sale){pick(+v)}
   else if(c==='q+'&&sale)S.lines[v].q++;
   else if(c==='q-'&&sale){if(--S.lines[v].q<1)S.lines.splice(v,1)}
+  else if(c==='Q+'&&sale)S.q++;
+  else if(c==='Q-'&&sale){if(--S.q<1){S.q=1;S.price='';S.held=false}}
+  else if(c==='clear'&&sale){if(S.pays.length&&armed!=='clear')armed='clear';else{armed='';S=fresh();focus('price')}}
   else if(c==='p-'&&sale)S.pays.splice(v,1);
   else if(c==='cash'||c==='card')pay(c);
   else if(c==='back'&&S.mode==='card'){S.mode='sale';S.amt=0;focus('paid')}
@@ -254,8 +263,8 @@ function act(a){
   save();draw();
 }
 function finish(){
-  const t=calc(),d=new Date(),s={id:d.getTime().toString(36)+Math.random().toString(36).slice(2,6),at:d.getTime(),day:dayOf(d),pays:S.pays,rate:cfg.tax,lines:S.lines,...t,void:false};
-  store(s);S={...fresh(),mode:'done',last:s};focus('new');
+  const t=calc(),d=new Date(),s={id:d.getTime().toString(36)+Math.random().toString(36).slice(2,6),at:d.getTime(),day:dayOf(d),pays:S.pays,rate:cfg.tax,lines:all(),...t,void:false};
+  store(s);S={...S,paid:(sum(s.pays)/100).toFixed(2),mode:'done',last:s};focus('new');
 }
 /* Every sale is written on this computer first, then copied to the cloud, one document per day. */
 function store(s){
@@ -347,10 +356,12 @@ document.addEventListener('keydown',e=>{
   else if((k==='ArrowUp'||k==='ArrowDown')&&(id==='item'||id==='price')){const n=cfg.items.length,j=cfg.items.indexOf(S.item),i=j<0?Math.max(oth(),0):j;pick(k==='ArrowDown'?(i+1)%n:(i-1+n)%n);save();draw()}
   else if(k==='Enter'&&e.repeat);
   else if(k==='Enter'&&id==='item')focus('price');
-  else if(k==='Enter'&&id==='price'){const had=S.price.trim();err='';if(commit()&&!had)focus('del');save();draw();$('lines').scrollTop=1e6}
-  else if(k==='Enter'&&(id==='del'||id==='tax'))focus('paid');
+  else if(k==='Enter'&&id==='price'){err='';if(Number.isNaN(cents(S.price)))say('Check the price','price');else{S.held=cents(S.price)>0;focus('del')}save();draw();$('lines').scrollTop=1e6}
+  else if(k==='+'&&S.mode==='sale'&&['price','del','tax','paid'].includes(id)){err='';if(check()){if(cents(S.price)>0)nextLine();S.item=cfg.items[0];focus('price')}save();draw()}
+  else if(k==='Enter'&&id==='del')focus('tax');
+  else if(k==='Enter'&&id==='tax')focus('paid');
   else if(k==='Enter'&&id==='paid')focus('cash');
-  else if((k==='ArrowLeft'||k==='ArrowRight')&&e.target.closest?.('#acts'))[...$('acts').children][k==='ArrowLeft'?0:1].focus();
+  else if((k==='ArrowLeft'||k==='ArrowRight')&&e.target.closest?.('#acts')){const b=[...$('acts').children],i=b.indexOf(e.target.closest('button'))+(k==='ArrowLeft'?-1:1);b[i]?.focus()}
   else return;
   e.preventDefault();
 });
