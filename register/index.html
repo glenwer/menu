@@ -173,7 +173,7 @@ const mem={},ls={get(k,d){try{const v=localStorage.getItem('reg.'+k);return v?JS
 const dayOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let cfg=Object.assign({tax:11,delTax:false,items:['Arrangement','Bouquet','Roses','Plant','Sympathy','Other'],at:0,v:1},ls.get('cfg',{}));
 if(cfg.v<2){cfg={tax:11,delTax:cfg.delTax,items:cfg.items,at:Date.now(),v:2};ls.set('cfg',cfg)}
-const fresh=()=>({lines:[],item:cfg.items[0],price:'',q:1,held:false,del:'',paid:'',pays:[],mode:'sale',amt:0,last:null});
+const fresh=()=>({lines:[],item:cfg.items[0],price:'',q:1,held:false,edited:false,del:'',paid:'',pays:[],mode:'sale',amt:0,last:null});
 let S=fresh(),err='',errT,db=null,dl=null,desk=null,canPrint=false,armed='';
 const isO=n=>/^other$/i.test(n),oth=()=>cfg.items.findIndex(isO);
 const nameOf=()=>S.item.trim()||'Other';
@@ -196,8 +196,11 @@ const got=(s,k)=>sum(payOf(s).filter(p=>p.k===k))-(k==='cash'?change(s):0);
 const key=(a,t,s='',c='')=>`<button class="k ${c}" data-a="${esc(a)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`;
 function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
 function draw(){
-  const L=S.mode==='done'?S.last:null,t=L||calc(),sale=S.mode==='sale',typed=L?0:or0(cents(S.price));
-  const lines=L?L.lines:S.lines,pays=L?payOf(L):S.pays,paid=sum(pays)+(sale?or0(cents(S.paid)):0),bal=t.tot-paid;
+  const L=S.mode==='done'?S.last:null,t=L||calc(),sale=S.mode==='sale';
+  /* Amount paid follows the balance until someone types over it */
+  if(sale&&!S.edited){const d=t.tot-sum(S.pays);S.paid=d>0?(d/100).toFixed(2):''}
+  const typed=L?0:or0(cents(S.price));
+  const lines=L?L.lines:S.lines,pays=L?payOf(L):S.pays,paid=sum(pays)+(sale&&S.edited?or0(cents(S.paid)):0),bal=t.tot-paid;
   const empty=!lines.length&&!typed&&!t.del;
   $('wel').hidden=!empty;$('lines').hidden=empty;
   put($('lines'),lines.map((l,i)=>`<li><span>${esc(l.n)}</span><span class="qty">${sale?`<button data-a="q-:${i}" aria-label="Remove one ${esc(l.n)}">−</button><span>${l.q}</span><button data-a="q+:${i}" aria-label="Add one ${esc(l.n)}">+</button>`:l.q>1?'× '+l.q:''}</span><b>${m(l.c*l.q)}</b></li>`).join('')+(typed?`<li${S.held?'':' class="typing"'}><span>${esc(nameOf())}</span><span class="qty">${sale?`<button data-a="Q-" aria-label="Remove one ${esc(nameOf())}">−</button><span>${S.q}</span><button data-a="Q+" aria-label="Add one ${esc(nameOf())}">+</button>`:S.q>1?'× '+S.q:''}</span><b>${m(typed*S.q)}</b></li>`:''));
@@ -230,7 +233,7 @@ function pay(k){
   if(S.mode!=='sale')return;
   if(document.activeElement===$('tax'))setTax();
   if(!check())return;
-  const typed=cents(S.paid);if(Number.isNaN(typed))return say('Check the amount paid','paid');
+  const typed=S.edited?cents(S.paid):0;if(Number.isNaN(typed))return say('Check the amount paid','paid');
   const t=calc();if(!t.tot)return say('Add an item first','price');
   const due=t.tot-sum(S.pays),amt=typed||Math.max(due,0);
   if(k==='card'){
@@ -241,7 +244,7 @@ function pay(k){
   take(k,amt);
 }
 function take(k,c){
-  if(c)S.pays.push({k,c});S.paid='';S.amt=0;S.mode='sale';
+  if(c)S.pays.push({k,c});S.paid='';S.edited=false;S.amt=0;S.mode='sale';
   if(sum(S.pays)>=calc().tot)finish();else focus('paid');
 }
 function act(a){
@@ -337,8 +340,9 @@ document.addEventListener('click',e=>{
   else if('x' in b.dataset)b.closest('dialog').close();
   else if(b.dataset.v){const s=view[b.dataset.v];if(armed===s.id){armed='';voidSale(s);if(S.last?.id===s.id){S=fresh();save();draw()}show(ls.get('day.'+s.day,{}));syncNote()}else{armed=s.id;show(Object.fromEntries(view.map(x=>[x.id,x])))}}
 });
-for(const f of F)$(f).addEventListener('input',e=>{S[f]=e.target.value;err='';save();draw()});
-for(const f of ['price','del','paid'])$(f).addEventListener('blur',()=>{const c=cents(S[f]);if(c){S[f]=(c/100).toFixed(2);save();draw()}});
+for(const f of F)$(f).addEventListener('input',e=>{S[f]=e.target.value;if(f==='paid')S.edited=true;err='';save();draw()});
+for(const f of ['price','del','paid'])$(f).addEventListener('blur',()=>{const c=cents(S[f]);if(f==='paid'&&c===0&&S.mode==='sale'){S.edited=false;save();draw()}else if(c){S[f]=(c/100).toFixed(2);save();draw()}});
+$('paid').addEventListener('click',e=>{if(!S.edited)e.target.select()});
 $('tax').addEventListener('input',e=>{if(rateOk(e.target.value)){cfg.tax=+e.target.value;draw()}});
 $('tax').addEventListener('change',e=>{if(rateOk(e.target.value)){cfg.tax=+e.target.value;saveCfg()}else say('Check the tax rate');e.target.value=cfg.tax;draw()});
 $('bSales').onclick=()=>{$('day').value=dayOf(new Date());$('dSales').showModal();report()};
@@ -352,7 +356,7 @@ document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
   const id=e.target.id,k=e.key;
   if(k==='F8'||k==='F9'){if(!e.repeat)act(k==='F8'?'cash':'card')}
-  else if(k==='Escape'){if(S.mode==='card')act('back');else if(F.includes(id)){S[id]='';err='';save();draw()}}
+  else if(k==='Escape'){if(S.mode==='card')act('back');else if(F.includes(id)){S[id]='';if(id==='paid'){S.edited=false;focus(id)}err='';save();draw()}}
   else if((k==='ArrowUp'||k==='ArrowDown')&&(id==='item'||id==='price')){const n=cfg.items.length,j=cfg.items.indexOf(S.item),i=j<0?Math.max(oth(),0):j;pick(k==='ArrowDown'?(i+1)%n:(i-1+n)%n);save();draw()}
   else if(k==='Enter'&&e.repeat);
   else if(k==='Enter'&&id==='item')focus('price');
@@ -360,7 +364,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='+'&&S.mode==='sale'&&['price','del','tax','paid'].includes(id)){err='';if(check()){if(cents(S.price)>0)nextLine();S.item=cfg.items[0];focus('price')}save();draw()}
   else if(k==='Enter'&&id==='del')focus('tax');
   else if(k==='Enter'&&id==='tax')focus('paid');
-  else if(k==='Enter'&&id==='paid')focus('cash');
+  else if(k==='Enter'&&id==='paid'){const c=cents(S.paid);if(Number.isNaN(c)){say('Check the amount paid','paid');draw()}else focus(S.edited&&c&&c!==calc().tot-sum(S.pays)?'cash':'card')}
   else if((k==='ArrowLeft'||k==='ArrowRight')&&e.target.closest?.('#acts')){const b=[...$('acts').children],i=b.indexOf(e.target.closest('button'))+(k==='ArrowLeft'?-1:1);b[i]?.focus()}
   else return;
   e.preventDefault();
