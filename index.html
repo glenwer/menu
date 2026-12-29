@@ -82,7 +82,7 @@
   .c3 { --top:#ffd54f; --mid:#f59f00; --edge:#a85f00; }   /* Monthly Invoice — gold */
   .c4 { --top:#9fa8da; --mid:#5c5fd0; --edge:#2a2f8a; }   /* Sales Tax Return — indigo */
   .c5 { --top:#80deea; --mid:#17a2b8; --edge:#0b5f6e; }   /* Delivery Tags — teal */
-  .wide { grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(9px, 1.5vw, 22px)); }
+  .c6 { --top:#4f9c87; --mid:#15443a; --edge:#08211a; }   /* Cash Register — deep green */
 
   footer { font: 12px Arial, "Malgun Gothic", sans-serif; color: #8d6e7c; }
 
@@ -93,7 +93,7 @@
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 720px) {                 /* 모바일: 5개 버튼이 한 화면에 들어오도록 축소 */
+  @media (max-width: 720px) {                 /* 모바일: 6개 버튼이 한 화면에 들어오도록 축소 */
     html, body { height: 100dvh; }
     body { justify-content: center; padding: 1.5vh 5vw; gap: 2vh; }
     h1 { font-size: clamp(20px, 3.6vh, 30px); letter-spacing: 1px; }
@@ -113,7 +113,6 @@
     .btn::before { border-radius: 18px 18px 60% 60% / 18px 18px 14px 14px; }
     .ico { width: clamp(38px, 6.5vh, 56px); height: clamp(38px, 6.5vh, 56px); border-radius: 14px; font-size: clamp(22px, 3.8vh, 32px); }
     .txt b { font-size: clamp(16px, 2.7vh, 22px); }
-    .wide { width: 100%; }
     footer { font-size: 11px; }
   }
 </style>
@@ -126,9 +125,17 @@
 </header>
 
 <main class="grid">
+  <a class="btn c6" data-key="register" href="#">
+    <span class="ico">💐</span>
+    <span class="txt"><b>Cash Register</b></span>
+  </a>
   <a class="btn c1" data-key="customer" href="#">
     <span class="ico">📋</span>
     <span class="txt"><b>Customer Data Entry</b></span>
+  </a>
+  <a class="btn c5" data-key="tags" href="#">
+    <span class="ico">🏷️</span>
+    <span class="txt"><b>Delivery Tags</b></span>
   </a>
   <a class="btn c2" data-key="routing" href="#">
     <span class="ico">🚐</span>
@@ -142,10 +149,6 @@
     <span class="ico">💵</span>
     <span class="txt"><b>Sales Tax Return</b></span>
   </a>
-  <a class="btn c5 wide" data-key="tags" href="#">
-    <span class="ico">🏷️</span>
-    <span class="txt"><b>Delivery Tags</b></span>
-  </a>
 </main>
 
 <footer>Glenview Florist · Glenview, IL</footer>
@@ -154,6 +157,7 @@
 <script>
 /* ▼▼▼ 각 앱의 주소를 여기에서 바꾸세요 ▼▼▼ */
 const LINKS = {
+  register: 'https://claude.ai/artifact/GTtQfpfvi2YmmDqAb6Z4JR',
   customer: 'https://glenwer.github.io/florist-management/',
   routing:  'https://glenwercpc-byte.github.io/Delivery-Route/',
   invoice:  'https://glenwer.github.io/Invoice/',
