@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glenview Florist Register</title>
+<!-- 어느 컴퓨터에서나 열리는 GitHub Pages 버전 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15443a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
+<style>
+:root{--deep:#0c2a22;--green:#15443a;--lift:#1f5a4c;--ink:#16302a;--soft:#5b6f69;--paper:#fff;--key:#fbfcfb;--keyside:#b9c7c1;--rose:#b8325f;--roseside:#7a1b3b;--mint:#d5ebe1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{background:var(--deep)}
+body{margin:0;color-scheme:light;background:radial-gradient(120% 90% at 25% 0,#24695a,var(--green) 45%,var(--deep));color:var(--ink);font:16px/1.4 Figtree,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;background-attachment:fixed}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none}
+:focus-visible{outline:3px solid #ffb3cb;outline-offset:2px}
+[hidden]{display:none!important}
+#app{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;padding:12px clamp(16px,2.2vw,36px) 22px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,2.4vw,40px)}
+@media(min-width:900px){#app{height:100%;min-height:640px}main{grid-template-rows:minmax(0,1fr)}}
+@media(max-width:899px){main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:#fff}
+h1{font:400 clamp(24px,2.4vw,34px)/1.1 Marcellus,Georgia,serif;margin:0 auto 0 0;text-shadow:0 2px 6px #0006}
+#clock{color:var(--mint);margin-right:8px}
+header button{min-height:44px;padding:0 18px;border:0;border-radius:12px;color:#fff;background:linear-gradient(#2d7060,#1d5548);box-shadow:inset 0 1px #ffffff40,0 3px 0 #0a231c,0 6px 12px #0004}
+header button:active{transform:translateY(3px);box-shadow:inset 0 1px #ffffff40,0 0 0 #0a231c}
+</style>
+<header><h1>Glenview Florist</h1><span id="clock"></span><button id="install" hidden>Install app</button><button id="bSales">Sales</button><button id="bSet">Settings</button></header>
+<main>
+<style>
+#rc{display:flex;flex-direction:column;min-height:460px;padding:clamp(18px,2vw,30px) clamp(20px,2.6vw,42px) clamp(16px,1.6vw,24px);background:#fff;border-radius:22px;box-shadow:inset 0 0 0 1px #fff,inset 0 -4px 0 #dbe6e1,0 6px 0 #0a231c,0 26px 50px #0009}
+#lines{flex:1;overflow-y:auto;margin:0;padding:0;list-style:none}
+#lines li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(100px,auto);align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #dfe8e4;font-size:clamp(19px,1.6vw,25px)}
+#lines b{font-weight:600;text-align:right}#lines .typing{color:var(--rose)}
+.qty{display:flex;align-items:center;gap:4px;font-size:17px}.qty span{min-width:26px;text-align:center}
+.qty button,.x{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(#fff,#e3ece8);font-size:22px;line-height:1;box-shadow:inset 0 1px #fff,0 2px 0 #b4c5be,0 3px 6px #0002}
+.qty button:active,.x:active{transform:translateY(2px);box-shadow:none}
+#wel{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;min-height:0}
+#wel svg{height:min(30vh,300px);max-width:100%;filter:drop-shadow(0 12px 10px #0c2a2230)}
+#wel p{margin:6px 0 0;font:400 clamp(28px,2.8vw,42px)/1.1 Marcellus,Georgia,serif}
+dl{margin:8px 0 0;display:grid;grid-template-columns:1fr auto;gap:1px 16px;font-size:clamp(17px,1.3vw,20px)}
+dd{margin:0;text-align:right}dt{color:var(--soft)}
+.big,.paid,#bal{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.big{margin-top:8px;padding-top:8px;border-top:2px solid var(--ink)}
+.big span{font-size:clamp(22px,1.8vw,28px);font-weight:600}.big strong{font:400 clamp(44px,4.6vw,74px)/1 Marcellus,Georgia,serif}
+#pays{display:grid;gap:2px}#pays div{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:18px}#pays div span:first-child{margin-right:auto}
+.x{width:36px;height:36px;font-size:18px}
+.paid{margin-top:4px;font-size:clamp(20px,1.7vw,26px);font-weight:600}
+#bal{margin-top:8px;padding:8px 18px;border-radius:14px;background:linear-gradient(#1f5a4c,#123d33);color:#fff;font-size:clamp(26px,2.5vw,38px);font-weight:700;box-shadow:inset 0 2px 7px #0007,0 1px #fff}
+#bal.due{background:linear-gradient(#c94472,#a02850)}
+</style>
+<section id="rc" aria-label="Customer receipt">
+<div id="wel">
+<svg viewBox="0 0 300 260" aria-hidden="true"><defs><linearGradient id="p1" x2="0" y2="1"><stop stop-color="#f4a9c2"/><stop offset="1" stop-color="#cf4d7c"/></linearGradient><linearGradient id="p2" x2="0" y2="1"><stop stop-color="#fbd3df"/><stop offset="1" stop-color="#e57ea1"/></linearGradient><linearGradient id="lf" x2="1" y2="1"><stop stop-color="#4c9a7d"/><stop offset="1" stop-color="#1c5a48"/></linearGradient></defs>
+<path d="M150 130C152 180 146 215 138 256" fill="none" stroke="#2b6b56" stroke-width="7" stroke-linecap="round"/>
+<path d="M146 205C100 210 66 188 48 150 96 146 132 164 146 205Z" fill="url(#lf)"/><path d="M146 205C116 188 84 166 48 150" fill="none" stroke="#8cc7ae" stroke-width="2"/>
+<path d="M148 190C190 200 232 184 256 142 208 134 166 150 148 190Z" fill="url(#lf)"/><path d="M148 190C182 172 220 154 256 142" fill="none" stroke="#8cc7ae" stroke-width="2"/>
+<g id="petals"></g><circle cx="150" cy="92" r="13" fill="#f6d27a"/><circle cx="146" cy="88" r="5" fill="#fff0bf"/></svg>
+<p>Welcome</p></div>
+<ul id="lines"></ul>
+<dl><dt>Subtotal</dt><dd id="oSub"></dd><dt>Delivery</dt><dd id="oDel"></dd><dt id="lTax">Sales tax</dt><dd id="oTax"></dd></dl>
+<div class="big"><span>Total</span><strong id="oTot"></strong></div>
+<div id="pays"></div>
+<div class="paid"><span>Paid</span><span id="oPaid"></span></div>
+<div id="bal" aria-live="polite"><span id="lBal"></span><span id="oBal"></span></div>
+</section>
+<style>
+#con{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(8px,1.6vh,18px);padding:clamp(14px,2.2vh,26px) clamp(16px,1.7vw,28px);border-radius:26px;background:linear-gradient(160deg,#2f7565,var(--lift) 30%,#123d33);color:#fff;box-shadow:inset 0 2px #ffffff55,inset 0 -6px 10px #0005,0 6px 0 #0a231c,0 24px 44px #0008}
+#con label{display:block;font-size:17px;font-weight:600;margin-bottom:5px}#con label small{font-size:15px;font-weight:400;color:var(--mint);margin-left:6px}
+.f{display:flex;align-items:center;height:clamp(50px,7.6vh,70px);padding:0 16px;border-radius:14px;background:linear-gradient(#dfe8e4,#fff 30%);color:var(--ink);box-shadow:inset 0 4px 8px #0c2a2255,0 1px #ffffff55;font-size:clamp(24px,2vw,34px)}
+.f:focus-within{outline:4px solid #f58bae;outline-offset:1px}
+.f i{font-style:normal;color:var(--soft)}
+.f input{flex:1;width:100%;height:100%;border:0;background:none;outline:0;font-weight:600;text-align:right}#item{text-align:left}
+.f input::placeholder{color:#8a9c96;font-weight:400}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+#chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;margin-top:10px}
+.k{min-height:44px;border:0;border-radius:12px;padding:4px 8px;background:linear-gradient(#fff,#e4ece8);color:var(--ink);font-size:17px;font-weight:600;line-height:1.15;box-shadow:inset 0 2px #fff,0 4px 0 var(--keyside),0 7px 12px #0005;transition:transform .06s,box-shadow .06s}
+.k small{display:block;font-size:15px;font-weight:500;color:var(--soft)}
+.k:active{transform:translateY(4px);box-shadow:inset 0 2px #fff,0 0 0 var(--keyside)}
+.k.on{background:linear-gradient(#b9e2cf,#9ed3bd);box-shadow:inset 0 3px 6px #0b3a2d55,0 1px 0 #5f9d86;transform:translateY(3px)}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#acts .k{min-height:clamp(60px,9.5vh,92px);border-radius:16px;font-size:clamp(20px,1.7vw,28px)}
+.k.go{background:linear-gradient(#dc5c87,var(--rose));color:#fff;box-shadow:inset 0 2px #ffffff66,0 6px 0 var(--roseside),0 11px 18px #0006}
+.k.go small{color:#ffe3ec}.k.go:active{box-shadow:0 0 0 var(--roseside)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:clamp(42px,6.4vh,60px);padding:2px 16px;border-radius:12px;background:linear-gradient(#06150f,#0f2c24);box-shadow:inset 0 3px 9px #000b,0 1px #ffffff40;color:#cfeadd;font-size:19px;font-weight:600}
+.bar b{font-size:clamp(26px,2.3vw,38px);line-height:1.1}#chg.give{color:#ffd98a}#chg.err{color:#ffc2d3}
+@media(min-width:900px){#rc{min-height:0}}
+@media(min-width:900px) and (max-height:900px){#con{gap:7px;padding-block:12px 14px}.f{height:42px}.bar{min-height:38px}.bar b{font-size:26px}#con label{margin-bottom:2px;line-height:1.25}#acts .k{min-height:56px}#chips{gap:8px 10px;margin-top:8px}.k{min-height:38px}dl{gap:0 16px}#wel svg{height:24vh}}
+</style>
+<section id="con" aria-label="Register entry">
+<div><label for="item">Item</label><div class="f"><input id="item" autocomplete="off" placeholder="Type the item name" maxlength="30"></div><div id="chips"></div></div>
+<div><label for="price">Price</label><div class="f"><i>$</i><input id="price" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+<div class="two"><div><label for="del">Delivery fee</label><div class="f"><i>$</i><input id="del" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+<div><label for="tax">Sales tax</label><div class="f"><input id="tax" inputmode="decimal" autocomplete="off"><i>%</i></div></div></div>
+<div class="bar"><span>Total amount</span><b id="oTot2"></b></div>
+<div><label for="paid">Amount paid</label><div class="f"><i>$</i><input id="paid" inputmode="decimal" autocomplete="off" placeholder="0.00"></div></div>
+<div id="chg" class="bar" aria-live="polite"><span id="hint"></span><b id="oChg"></b></div>
+<div id="acts"></div>
+</section>
+</main>
+</div>
+<style>
+dialog{width:min(860px,calc(100vw - 32px));max-height:calc(100% - 32px);overflow:auto;border:0;border-radius:20px;padding:24px;background:#fff;color:var(--ink);box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#061a14b8}
+h2{font:400 30px/1.1 Marcellus,"Malgun Gothic",serif;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}.row h2{margin-right:auto}
+dialog input:not([type=checkbox]){width:100%;height:46px;padding:0 12px;border:1px solid #a9bbb4;border-radius:10px;background:#fff}
+.row input:not([type=checkbox]){width:auto}
+dialog button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#e4eeea;font-weight:600}
+dialog button.main{background:var(--rose);color:#fff}
+fieldset{border:0;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:center;grid-column:1/-1}.chk input{width:22px;height:22px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;border-radius:14px;background:var(--green);color:#fff;margin-bottom:14px}
+.sum b{display:block;font-size:24px}.sum div:nth-child(-n+3) b{font-size:clamp(20px,3.4vw,32px)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:right;border-bottom:1px solid #dfe8e4;white-space:nowrap}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+tr.v td:not(:last-child){text-decoration:line-through;color:#7c8c87}
+.note{color:var(--soft);margin:0 0 14px}
+#slip{display:none}
+@media print{@page{margin:6mm}html,body{background:#fff}#app,dialog{display:none!important}#slip{display:block;width:72mm;font-size:13px;color:#000}#slip div{display:flex;justify-content:space-between;gap:8px}#slip h3,#slip p{text-align:center;margin:4px 0}}
+</style>
+<dialog id="dSales"><div class="row"><h2>Sales</h2><input type="date" id="day" aria-label="Date"><button id="csv" hidden>Save CSV</button><button data-x>Close</button></div><p class="note" id="sync"></p><div class="sum" id="sum"></div><div class="scroll"><table><thead><tr><th>Time</th><th>Payment</th><th>Items</th><th>Delivery</th><th>Tax</th><th>Total</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></dialog>
+<dialog id="dSet"><form id="fSet"><div class="row"><h2>Settings</h2><button type="button" data-x>Close</button><button class="main">Save</button></div>
+<fieldset><legend>Tax</legend><label class="chk"><input type="checkbox" id="sDT">Charge sales tax on delivery</label></fieldset>
+<fieldset><legend>Backup password</legend><input id="sPw" type="password" autocomplete="off" aria-label="Backup password"></fieldset>
+<fieldset id="sItems"><legend>Item buttons</legend></fieldset><p class="note" id="sErr"></p></form></dialog>
+<div id="slip"></div>
+<script>
+/* ▼▼▼ Apps Script 웹 앱 주소(/exec로 끝남)를 따옴표 안에 넣으세요. 비워 두면 이 컴퓨터에만 저장됩니다. ▼▼▼ */
+const API_URL = '';
+/* ▲▲▲ */
+{
+  const pw = () => { try { return localStorage.getItem('reg.backup') || '' } catch { return '' } };
+  const call = async (action, more) => {
+    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ password: pw(), action, ...more }) });
+    const o = await res.json();
+    window.backupError = o.ok ? '' : o.error;
+    if (!o.ok) throw new Error(o.error);
+    return o.data;
+  };
+  const snap = d => ({ exists: !!d, data: () => d, metadata: { fromCache: false } });
+  const db = { doc(path) {
+    const [kind, id] = path.split('/');
+    if (kind === 'days') { const save = d => call('saveSales', { sales: d.sales }); return { get: async () => snap(await call('getDay', { day: id })), set: save, update: save }; }
+    return { get: async () => snap(await call('getSettings')), set: d => call('saveSettings', { settings: d }) };
+  } };
+  const downloads = { async save({ filename, data }) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv' })); a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } };
+  const desktop = { window: { print: async () => window.print() }, app: { dock: { setIcon: async () => {} } } };
+  window.claude = { use: async n => n === 'db' ? (API_URL && pw() ? db : null) : { downloads, desktop }[n] || null };
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const m=c=>(c<0?'-':'')+'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mem={},ls={get(k,d){try{const v=localStorage.getItem('reg.'+k);return v?JSON.parse(v):d}catch{return mem[k]??d}},raw(){try{return localStorage.getItem('reg.backup')||''}catch{return ''}},set(k,v){mem[k]=v;try{localStorage.setItem('reg.'+k,JSON.stringify(v));return true}catch{return false}}};
+const dayOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let cfg=Object.assign({tax:11,delTax:false,items:['Arrangement','Bouquet','Roses','Plant','Sympathy','Other'],at:0,v:1},ls.get('cfg',{}));
+if(cfg.v<2){cfg={tax:11,delTax:cfg.delTax,items:cfg.items,at:Date.now(),v:2};ls.set('cfg',cfg)}
+const fresh=()=>({lines:[],item:cfg.items[0],price:'',del:'',paid:'',pays:[],mode:'sale',amt:0,last:null});
+let S=fresh(),err='',errT,db=null,dl=null,desk=null,canPrint=false,armed='';
+const isO=n=>/^other$/i.test(n),oth=()=>cfg.items.findIndex(isO);
+function pick(i){const n=cfg.items[i];S.item=isO(n)?'':n;focus(isO(n)?'item':'price')}
+const F=['item','price','del','paid'];
+/* typed text -> cents; NaN when it is not an amount */
+const cents=t=>{t=String(t).replace(/[$,\s]/g,'');return t===''?0:/^(\d{1,5}(\.\d{0,2})?|\.\d{1,2})$/.test(t)?Math.round(+t*100):NaN};
+const rateOk=t=>/^\d{1,2}(\.\d{0,3})?$/.test(t.trim())&&+t<30;
+const or0=n=>n||0,sum=a=>a.reduce((x,p)=>x+p.c,0);
+function calc(){
+  const sub=S.lines.reduce((a,l)=>a+l.c*l.q,0)+or0(cents(S.price)),del=or0(cents(S.del));
+  const tax=Math.round((sub+(cfg.delTax?del:0))*Math.round(cfg.tax*1000)/100000);
+  return{sub,del,tax,tot:sub+del+tax};
+}
+const PN={cash:'Cash',card:'Credit card'};
+const payOf=s=>s.pays||[{k:s.pay,c:s.recv}],change=s=>sum(payOf(s))-s.tot;
+const got=(s,k)=>sum(payOf(s).filter(p=>p.k===k))-(k==='cash'?change(s):0);
+const key=(a,t,s='',c='')=>`<button class="k ${c}" data-a="${esc(a)}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</button>`;
+function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
+function draw(){
+  const L=S.mode==='done'?S.last:null,t=L||calc(),sale=S.mode==='sale',typed=L?0:or0(cents(S.price));
+  const lines=L?L.lines:S.lines,pays=L?payOf(L):S.pays,paid=sum(pays)+(sale?or0(cents(S.paid)):0),bal=t.tot-paid;
+  const empty=!lines.length&&!typed&&!t.del;
+  $('wel').hidden=!empty;$('lines').hidden=empty;
+  put($('lines'),lines.map((l,i)=>`<li><span>${esc(l.n)}</span><span class="qty">${sale?`<button data-a="q-:${i}" aria-label="Remove one ${esc(l.n)}">−</button><span>${l.q}</span><button data-a="q+:${i}" aria-label="Add one ${esc(l.n)}">+</button>`:l.q>1?'× '+l.q:''}</span><b>${m(l.c*l.q)}</b></li>`).join('')+(typed?`<li class="typing"><span>${esc(S.item||'Other')}</span><span></span><b>${m(typed)}</b></li>`:''));
+  $('oSub').textContent=m(t.sub);$('oDel').textContent=m(t.del);
+  $('oTax').textContent=m(t.tax);$('oTot').textContent=$('oTot2').textContent=m(t.tot);
+  put($('pays'),pays.length>1||(pays.length&&!L)||L?pays.map((p,i)=>`<div><span>${PN[p.k]}</span><span>${m(p.c)}</span>${sale?`<button class="x" data-a="p-:${i}" aria-label="Remove payment">×</button>`:''}</div>`).join(''):'');
+  $('oPaid').textContent=m(paid);
+  $('lBal').textContent=bal<0?'Change':'Balance due';$('oBal').textContent=m(Math.abs(bal));$('bal').className=bal>0?'due':'';
+  for(const f of F){const e=$(f),v=L?'':S[f];if(e.value!==v)e.value=v;e.disabled=!sale}
+  const te=$('tax');te.disabled=!sale;if(document.activeElement!==te)te.value=cfg.tax;
+  put($('chips'),cfg.items.map((n,i)=>`<button class="k${!L&&(n===S.item||isO(n)&&!cfg.items.includes(S.item))?' on':''}" data-a="i:${i}" tabindex="-1">${esc(n)}</button>`).join(''));
+  const give=L?change(L):sale?Math.max(or0(cents(S.paid))+sum(S.pays)-t.tot,0):0;
+  $('chg').className='bar '+(err?'err':give>0?'give':'');
+  $('hint').textContent=err||(S.mode==='card'?'Charge on the card terminal':give>0?'Give change':'Change');
+  $('oChg').textContent=err?'':m(S.mode==='card'?S.amt:give);
+  put($('acts'),sale?key('cash','Cash','F8','go')+key('card','Credit card','F9','go'):S.mode==='card'?key('back','Back','Esc')+key('ok','Approved','Enter','go'):(canPrint?key('print','Print receipt'):key('void','Undo this sale',armed==='last'?'Press again to confirm':''))+key('new','Next customer','Enter','go'));
+}
+function say(t,f){err=t;clearTimeout(errT);errT=setTimeout(()=>{err='';draw()},4000);if(f)focus(f)}
+function focus(f){setTimeout(()=>{const e=$(f)||document.querySelector(`[data-a="${f}"]`);e?.focus();e?.select?.()})}
+function save(){ls.set('cart2',S)}
+/* turn a typed price into a line; false if any typed amount can't be read */
+function commit(){
+  for(const[f,n]of[['price','price'],['del','delivery fee']])if(Number.isNaN(cents(S[f]))){say(`Check the ${n}`,f);return false}
+  const c=cents(S.price);if(c)S.lines.push({n:S.item.trim()||'Other',c,q:1});if(c&&!cfg.items.includes(S.item))S.item=cfg.items[0];S.price='';return true;
+}
+function setTax(){const e=$('tax');if(!rateOk(e.value)){e.value=cfg.tax;say('Check the tax rate');return}if(+e.value!==cfg.tax){cfg.tax=+e.value;saveCfg()}}
+async function saveCfg(){cfg.at=Date.now();ls.set('cfg',cfg);try{await db?.doc('settings/main').set(cfg)}catch(x){console.warn(x)}}
+function pay(k){
+  if(S.mode!=='sale')return;
+  if(document.activeElement===$('tax'))setTax();
+  if(!commit())return;
+  const typed=cents(S.paid);if(Number.isNaN(typed))return say('Check the amount paid','paid');
+  const t=calc();if(!t.tot)return say('Add an item first','price');
+  const due=t.tot-sum(S.pays),amt=typed||Math.max(due,0);
+  if(k==='card'){
+    if(due<=0)return say('Nothing left to charge','cash');
+    if(amt>due)return say(`Card amount is over the balance of ${m(due)}`,'paid');
+    S.amt=amt;S.mode='card';return focus('ok');
+  }
+  take(k,amt);
+}
+function take(k,c){
+  if(c)S.pays.push({k,c});S.paid='';S.amt=0;S.mode='sale';
+  if(sum(S.pays)>=calc().tot)finish();else focus('paid');
+}
+function act(a){
+  const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1),sale=S.mode==='sale';err='';
+  if(c!=='void')armed='';
+  if(c==='i'&&sale){pick(+v)}
+  else if(c==='q+'&&sale)S.lines[v].q++;
+  else if(c==='q-'&&sale){if(--S.lines[v].q<1)S.lines.splice(v,1)}
+  else if(c==='p-'&&sale)S.pays.splice(v,1);
+  else if(c==='cash'||c==='card')pay(c);
+  else if(c==='back'&&S.mode==='card'){S.mode='sale';S.amt=0;focus('paid')}
+  else if(c==='ok'&&S.mode==='card')take('card',S.amt);
+  else if(c==='new'&&S.mode==='done'){S=fresh();focus('price')}
+  else if(c==='print')printSlip();
+  else if(c==='void'&&S.mode==='done'){if(armed==='last'){armed='';voidSale(S.last);S=fresh();say('Sale undone','price')}else armed='last'}
+  save();draw();
+}
+function finish(){
+  const t=calc(),d=new Date(),s={id:d.getTime().toString(36)+Math.random().toString(36).slice(2,6),at:d.getTime(),day:dayOf(d),pays:S.pays,rate:cfg.tax,lines:S.lines,...t,void:false};
+  store(s);S={...fresh(),mode:'done',last:s};focus('new');
+}
+/* Every sale is written on this computer first, then copied to the cloud, one document per day. */
+function store(s){
+  const d=ls.get('day.'+s.day,{});d[s.id]=s;const ok=ls.set('day.'+s.day,d);
+  const p=ls.get('pend',{});(p[s.day]??={})[s.id]=s;const ok2=ls.set('pend',p);
+  if(!ok||!ok2)say('Could not save on this computer');
+  push();
+}
+function voidSale(s){store({...s,void:true})}
+let busy=false;
+async function push(){
+  if(busy||!db)return;busy=true;
+  try{for(;;){
+    const p=ls.get('pend',{}),day=Object.keys(p)[0];if(!day)break;
+    const sent=p[day],ref=db.doc('days/'+day),sn=await ref.get();
+    if(sn.exists)await ref.update({sales:sent});
+    else if(sn.metadata?.fromCache)break;
+    else await ref.set({day,sales:sent});
+    const q=ls.get('pend',{});
+    for(const id in sent)if(JSON.stringify(q[day]?.[id])===JSON.stringify(sent[id]))delete q[day][id];
+    if(q[day]&&!Object.keys(q[day]).length)delete q[day];
+    ls.set('pend',q);
+  }}catch(e){console.warn('sync',e?.code||e)}
+  busy=false;if($('dSales').open)syncNote();
+}
+function syncNote(){
+  const n=Object.values(ls.get('pend',{})).reduce((a,d)=>a+Object.keys(d).length,0);
+  $('sync').textContent=n?`${n} not backed up yet. Saved on this computer and will back up when connected.${window.backupError==='password'?' Check the backup password in Settings.':''}`:db?'All sales are backed up.':'';
+  if(!db)$('sync').textContent=API_URL?'Saved on this computer only. Enter the backup password in Settings.':'Saved on this computer only.';
+}
+let view=[];
+async function report(){
+  const day=$('day').value;if(!day)return;armed='';
+  show(ls.get('day.'+day,{}));syncNote();
+  if(db)try{
+    const r=await db.doc('days/'+day).get();if($('day').value!==day||!r.exists)return;
+    const all={...ls.get('day.'+day,{}),...r.data().sales,...ls.get('pend',{})[day]};
+    ls.set('day.'+day,all);show(all);
+  }catch{$('sync').textContent='Backup unavailable. Showing records on this computer only.'}
+}
+const total=(a,k)=>a.reduce((x,s)=>x+s[k],0);
+function show(o){
+  view=Object.values(o).sort((a,b)=>b.at-a.at);const g=view.filter(s=>!s.void),by=k=>g.reduce((x,s)=>x+got(s,k),0);
+  $('sum').innerHTML=[['Total sales ('+g.length+')',total(g,'tot')],['Cash',by('cash')],['Credit card',by('card')],['Items',total(g,'sub')],['Delivery',total(g,'del')],['Tax',total(g,'tax')]].map(([l,v])=>`<div>${l}<b>${m(v)}</b></div>`).join('');
+  $('rows').innerHTML=view.map((s,i)=>`<tr class="${s.void?'v':''}"><td>${new Date(s.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</td><td>${[...new Set(payOf(s).map(p=>p.k==='cash'?'Cash':'Card'))].join(' + ')}</td><td>${m(s.sub)}</td><td>${m(s.del)}</td><td>${m(s.tax)}</td><td>${m(s.tot)}</td><td>${s.void?'Voided':`<button data-v="${i}">${armed===s.id?'Confirm void':'Void'}</button>`}</td></tr>`).join('')||'<tr><td colspan="7">No sales on this date.</td></tr>';
+}
+function printSlip(){
+  const s=S.last;if(!s)return;const r=(a,b)=>`<div><span>${esc(a)}</span><span>${b}</span></div>`;
+  $('slip').innerHTML=`<h3>Glenview Florist</h3><p>1813 Waukegan Rd, Glenview, IL 60025<br>847-998-0717</p><p>${new Date(s.at).toLocaleString('en-US')}</p><hr>`+s.lines.map(l=>r(l.n+(l.q>1?' × '+l.q:''),m(l.c*l.q))).join('')+'<hr>'+r('Subtotal',m(s.sub))+(s.del?r('Delivery',m(s.del)):'')+r('Sales tax',m(s.tax))+`<b>${r('Total',m(s.tot))}</b>`+payOf(s).map(p=>r(PN[p.k],m(p.c))).join('')+(change(s)>0?r('Change',m(change(s))):r('Balance due',m(0)))+'<p>Thank you!</p>';
+  desk.window.print().catch(()=>{say('Could not open printing');draw()});
+}
+function openSet(){
+  $('sDT').checked=cfg.delTax;
+  $('sItems').innerHTML='<legend>Item buttons</legend>'+cfg.items.map((n,i)=>`<input id="sI${i}" maxlength="22" aria-label="Item ${i+1}" value="${esc(n)}">`).join('');
+  $('sPw').value=ls.raw();$('sErr').textContent='';$('dSet').showModal();
+}
+$('fSet').addEventListener('submit',e=>{
+  e.preventDefault();
+  const items=cfg.items.map((_,i)=>$('sI'+i).value.trim());
+  if(items.some(n=>!n)){$('sErr').textContent='Every item button needs a name.';return}
+  if(cfg.items.includes(S.item))S.item=items[cfg.items.indexOf(S.item)];
+  cfg={...cfg,delTax:$('sDT').checked,items};const np=$('sPw').value.trim(),moved=np!==ls.raw();if(moved)try{localStorage.setItem('reg.backup',np)}catch{}
+  if(moved){cfg.at=0;ls.set('cfg',cfg);save();location.reload();return}
+  saveCfg();$('dSet').close();draw();
+});
+document.addEventListener('mousedown',e=>{if(e.target.closest('main button'))e.preventDefault()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a)act(b.dataset.a);
+  else if('x' in b.dataset)b.closest('dialog').close();
+  else if(b.dataset.v){const s=view[b.dataset.v];if(armed===s.id){armed='';voidSale(s);if(S.last?.id===s.id){S=fresh();save();draw()}show(ls.get('day.'+s.day,{}));syncNote()}else{armed=s.id;show(Object.fromEntries(view.map(x=>[x.id,x])))}}
+});
+for(const f of F)$(f).addEventListener('input',e=>{S[f]=e.target.value;err='';save();draw()});
+for(const f of ['price','del','paid'])$(f).addEventListener('blur',()=>{const c=cents(S[f]);if(c){S[f]=(c/100).toFixed(2);save();draw()}});
+$('tax').addEventListener('input',e=>{if(rateOk(e.target.value)){cfg.tax=+e.target.value;draw()}});
+$('tax').addEventListener('change',e=>{if(rateOk(e.target.value)){cfg.tax=+e.target.value;saveCfg()}else say('Check the tax rate');e.target.value=cfg.tax;draw()});
+$('bSales').onclick=()=>{$('day').value=dayOf(new Date());$('dSales').showModal();report()};
+$('day').onchange=report;$('bSet').onclick=openSet;
+$('csv').onclick=()=>{
+  const f=c=>(c/100).toFixed(2),q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const t='\ufeff'+[['Date','Time','Items','Products','Delivery','Tax','Total','Cash','Credit card','Status'],...[...view].reverse().map(s=>[s.day,new Date(s.at).toLocaleTimeString('en-US'),s.lines.map(l=>l.n+' x'+l.q).join('; '),f(s.sub),f(s.del),f(s.tax),f(s.tot),f(got(s,'cash')),f(got(s,'card')),s.void?'Voided':'Paid'])].map(r=>r.map(q).join(',')).join('\r\n');
+  dl.save({filename:'register-'+$('day').value+'.csv',data:t}).catch(()=>{});
+};
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const id=e.target.id,k=e.key;
+  if(k==='F8'||k==='F9'){if(!e.repeat)act(k==='F8'?'cash':'card')}
+  else if(k==='Escape'){if(S.mode==='card')act('back');else if(F.includes(id)){S[id]='';err='';save();draw()}}
+  else if((k==='ArrowUp'||k==='ArrowDown')&&(id==='item'||id==='price')){const n=cfg.items.length,j=cfg.items.indexOf(S.item),i=j<0?Math.max(oth(),0):j;pick(k==='ArrowDown'?(i+1)%n:(i-1+n)%n);save();draw()}
+  else if(k==='Enter'&&e.repeat);
+  else if(k==='Enter'&&id==='item')focus('price');
+  else if(k==='Enter'&&id==='price'){const had=S.price.trim();err='';if(commit()&&!had)focus('del');save();draw();$('lines').scrollTop=1e6}
+  else if(k==='Enter'&&(id==='del'||id==='tax'))focus('paid');
+  else if(k==='Enter'&&id==='paid')focus('cash');
+  else if((k==='ArrowLeft'||k==='ArrowRight')&&e.target.closest?.('#acts'))[...$('acts').children][k==='ArrowLeft'?0:1].focus();
+  else return;
+  e.preventDefault();
+});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>focus({done:'new',card:'ok'}[S.mode]||'price'));
+const tick=()=>$('clock').textContent=new Date().toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+tick();setInterval(tick,10000);setInterval(push,60000);addEventListener('online',push);
+let g='';for(const[n,r,w,h,f]of[[9,46,27,42,'p1'],[8,30,22,32,'p2'],[6,17,15,22,'p1']])for(let i=0;i<n;i++)g+=`<ellipse cx="150" cy="${92-r}" rx="${w}" ry="${h}" fill="url(#${f})" stroke="#b8325f" stroke-opacity=".35" transform="rotate(${i*360/n+r} 150 92)"/>`;
+$('petals').innerHTML=g;
+const start=d=>{
+  const c=d?.S||ls.get('cart2',null),o=ls.get('cart',null);
+  if(c&&Array.isArray(c.lines)&&c.mode!=='done')S={...fresh(),...c};
+  else if(!c&&o?.mode!=='done'&&o?.lines?.length)S={...fresh(),lines:o.lines,del:o.del?(o.del/100).toFixed(2):''};
+  draw();focus(S.mode==='card'?'ok':'price');
+};
+draw();
+window.claude?.hot?.snapshot?.(()=>({S}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+function icon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const G=x.createLinearGradient(0,0,0,256);G.addColorStop(0,'#2f7565');G.addColorStop(1,'#0c2a22');x.fillStyle=G;x.beginPath();x.roundRect(8,8,240,240,54);x.fill();
+  for(const[n,r,w,h,f]of[[9,50,30,46,'#dc5c87'],[7,28,24,32,'#f7b7cb']])for(let i=0;i<n;i++){x.save();x.translate(128,128);x.rotate(i*2*Math.PI/n);x.beginPath();x.ellipse(0,-r,w,h,0,0,7);x.fillStyle=f;x.fill();x.strokeStyle='#b8325f66';x.lineWidth=2;x.stroke();x.restore()}
+  x.beginPath();x.arc(128,128,18,0,7);x.fillStyle='#f6d27a';x.fill();return c.toDataURL('image/png')}
+(async()=>{
+  const use=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
+  use('downloads').then(d=>{dl=d;$('csv').hidden=!d});
+  use('desktop').then(async d=>{desk=d;if(d?.window){canPrint=true;draw();d.app.dock.setIcon(icon()).catch(()=>{})}
+    else if(d?.install&&await d.install.state()==='available'){$('install').hidden=false;$('install').onclick=async()=>{const r=await d.install.request().catch(()=>'failed');if(r==='installed')$('install').hidden=true}}}).catch(()=>{});
+  db=await use('db');if(!db)return;
+  push();
+  try{const r=await db.doc('settings/main').get();if(r.exists&&r.data().v>=2&&r.data().at>cfg.at){cfg={...cfg,...r.data()};ls.set('cfg',cfg);draw()}else if(cfg.at&&!r.metadata?.fromCache&&(!r.exists||!(r.data().at>=cfg.at)))await db.doc('settings/main').set(cfg)}catch(e){console.warn(e)}
+})();
+}
+</script>
+</body></html>
